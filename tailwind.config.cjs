@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Roboto", "sans-serif", ...defaultTheme.fontFamily.sans],
+        sans: ["Noto Sans SC", "Roboto", "Microsoft YaHei", "sans-serif", ...defaultTheme.fontFamily.sans],
       },
     },
   },
