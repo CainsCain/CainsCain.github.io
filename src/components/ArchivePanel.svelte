@@ -147,5 +147,10 @@ onMount(async () => {
                 </a>
             {/each}
         </div>
-    {/each}
+    {:else}
+    <div class="px-2 py-16 text-center">
+        <div class="text-2xl font-black" style="letter-spacing: 0.3em;">暂无文章</div>
+        <div class="mt-3 text-sm text-50" style="letter-spacing: 0.18em;">静候下一次电信号</div>
+    </div>
+{/each}
 </div>

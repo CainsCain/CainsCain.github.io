@@ -12,12 +12,12 @@ export const siteConfig: SiteConfig = {
 	subtitle: "江墨兰的个人博客",
 	lang: "zh_CN",
 	themeColor: {
-		hue: 250,
-		fixed: false,
+		hue: 0,
+		fixed: true,
 	},
 	banner: {
 		enable: true,
-		src: "assets/images/demo-banner.png",
+		src: "/banner-constructivist.svg",
 		position: "center",
 		credit: {
 			enable: false,

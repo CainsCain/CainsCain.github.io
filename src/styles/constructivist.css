@@ -1,0 +1,363 @@
+/* ==========================================================================
+   CONSTRUCTIVIST THEME — red / black / paper
+   ========================================================================== */
+
+:root {
+  --hue: 0 !important;
+  --radius-large: 0px !important;
+
+  --primary: #c8102e !important;
+
+  --page-bg: #efe3cb !important;
+  --card-bg: #f9f2e2 !important;
+
+  --btn-content: #f6eedb !important;
+  --btn-regular-bg: #111111 !important;
+  --btn-regular-bg-hover: #c8102e !important;
+  --btn-regular-bg-active: #8c0b1e !important;
+  --btn-plain-bg-hover: #c8102e !important;
+  --btn-plain-bg-active: #8c0b1e !important;
+  --btn-card-bg-hover: #efe1c2 !important;
+  --btn-card-bg-active: #e3d1ab !important;
+  --enter-btn-bg: #111111 !important;
+  --enter-btn-bg-hover: #c8102e !important;
+  --enter-btn-bg-active: #8c0b1e !important;
+
+  --deep-text: #111111 !important;
+  --title-active: #8c0b1e !important;
+
+  --line-divider: rgba(17, 17, 17, 0.55) !important;
+  --line-color: rgba(17, 17, 17, 0.65) !important;
+  --meta-divider: rgba(17, 17, 17, 0.7) !important;
+
+  --inline-code-bg: #111111 !important;
+  --inline-code-color: #f6eedb !important;
+  --selection-bg: #c8102e !important;
+  --codeblock-selection: #7c0b1c !important;
+  --codeblock-bg: #111111 !important;
+  --codeblock-topbar-bg: #1f1a14 !important;
+  --license-block-bg: rgba(17, 17, 17, 0.06) !important;
+
+  --link-underline: #c8102e !important;
+  --link-hover: #8c0b1e !important;
+  --link-active: #6d0817 !important;
+
+  --float-panel-bg: #f9f2e2 !important;
+
+  --scrollbar-bg-light: rgba(17, 17, 17, 0.55) !important;
+  --scrollbar-bg-hover-light: rgba(17, 17, 17, 0.75) !important;
+  --scrollbar-bg-active-light: #111111 !important;
+
+  --color-selection-bar: #c8102e !important;
+
+  --admonitions-color-tip: #1f6f5c !important;
+  --admonitions-color-note: #1d4f91 !important;
+  --admonitions-color-important: #7b3f9e !important;
+  --admonitions-color-warning: #b06b12 !important;
+  --admonitions-color-caution: #c8102e !important;
+
+  --toc-badge-bg: #c8102e !important;
+  --toc-btn-hover: #efe1c2 !important;
+  --toc-btn-active: #e3d1ab !important;
+  --toc-item-active: #c8102e !important;
+}
+
+:root.dark {
+  --primary: #e5374d !important;
+  --page-bg: #14100b !important;
+  --card-bg: #1e1812 !important;
+  --btn-content: #f6eedb !important;
+  --btn-regular-bg: #2a2219 !important;
+  --btn-regular-bg-hover: #e5374d !important;
+  --btn-regular-bg-active: #b31c31 !important;
+  --btn-plain-bg-hover: #e5374d !important;
+  --btn-plain-bg-active: #b31c31 !important;
+  --btn-card-bg-hover: #2a2219 !important;
+  --btn-card-bg-active: #33291e !important;
+  --enter-btn-bg: #e5374d !important;
+  --enter-btn-bg-hover: #b31c31 !important;
+  --enter-btn-bg-active: #8e1426 !important;
+  --deep-text: #f2e8d5 !important;
+  --title-active: #ff5c70 !important;
+  --line-divider: rgba(242, 232, 213, 0.35) !important;
+  --line-color: rgba(242, 232, 213, 0.45) !important;
+  --meta-divider: rgba(242, 232, 213, 0.6) !important;
+  --inline-code-bg: #2a2219 !important;
+  --inline-code-color: #f2e8d5 !important;
+  --selection-bg: #e5374d !important;
+  --codeblock-bg: #0b0907 !important;
+  --codeblock-topbar-bg: #1b150f !important;
+  --license-block-bg: rgba(242, 232, 213, 0.06) !important;
+  --link-underline: #e5374d !important;
+  --link-hover: #ff5c70 !important;
+  --link-active: #ff7a8b !important;
+  --float-panel-bg: #1e1812 !important;
+  --scrollbar-bg-dark: rgba(242, 232, 213, 0.5) !important;
+  --scrollbar-bg-hover-dark: rgba(242, 232, 213, 0.7) !important;
+  --scrollbar-bg-active-dark: #f2e8d5 !important;
+  --color-selection-bar: #e5374d !important;
+  --toc-badge-bg: #e5374d !important;
+  --toc-btn-hover: #2a2219 !important;
+  --toc-btn-active: #33291e !important;
+  --toc-item-active: #e5374d !important;
+}
+
+/* ---------- base ---------- */
+html {
+  background-color: var(--page-bg) !important;
+}
+body {
+  font-family: "Roboto", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background-image: linear-gradient(180deg, rgba(17, 17, 17, 0.035) 0, transparent 22rem);
+}
+::selection {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+
+/* left red/black edge bar */
+@media (min-width: 1024px) {
+  body::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    z-index: 80;
+    background: linear-gradient(180deg, #c8102e 0 60%, #111111 60% 100%);
+    pointer-events: none;
+  }
+}
+
+/* ---------- geometry: sharp corners, hard borders & shadows ---------- */
+.card-base,
+.float-panel,
+.btn-regular,
+.btn-card,
+.btn-plain,
+.btn-regular-dark,
+.meta-icon,
+input,
+textarea,
+select,
+button,
+.link,
+.link-lg {
+  border-radius: 0 !important;
+}
+
+.card-base {
+  border: 2px solid #111111 !important;
+  box-shadow: 6px 6px 0 #111111 !important;
+  background-color: var(--card-bg) !important;
+}
+:root.dark .card-base {
+  border-color: #f2e8d5 !important;
+  box-shadow: 6px 6px 0 #c8102e !important;
+}
+.float-panel {
+  border: 2px solid #111111 !important;
+  box-shadow: 6px 6px 0 #111111 !important;
+}
+:root.dark .float-panel {
+  border-color: #f2e8d5 !important;
+  box-shadow: 6px 6px 0 #c8102e !important;
+}
+
+/* ---------- navbar: black bar, red spine ---------- */
+#navbar > .card-base {
+  background-color: #111111 !important;
+  border: 2px solid #111111 !important;
+  border-left: 12px solid var(--primary) !important;
+  box-shadow: 6px 6px 0 var(--primary) !important;
+}
+#navbar .btn-plain {
+  color: #f4ead6 !important;
+}
+#navbar .btn-plain:hover {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+#navbar a[href="/"] > div {
+  color: #f4ead6 !important;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+#navbar .btn-plain svg {
+  color: inherit !important;
+}
+
+/* ---------- sidebar ---------- */
+#sidebar a,
+#sidebar img {
+  border-radius: 0 !important;
+}
+#sidebar .card-base img {
+  border: 2px solid #111111;
+  box-shadow: 5px 5px 0 var(--primary);
+  filter: saturate(1.05) contrast(1.04);
+}
+#sidebar .card-base .font-bold.text-xl {
+  font-weight: 900 !important;
+  letter-spacing: 0.14em;
+}
+#sidebar .card-base .h-1.w-5 {
+  width: 46% !important;
+  height: 4px !important;
+  border-radius: 0 !important;
+}
+#sidebar .text-neutral-400 {
+  color: #5c5346 !important;
+  letter-spacing: 0.12em;
+}
+:root.dark #sidebar .text-neutral-400 {
+  color: #cfc3a8 !important;
+}
+widget-layout > div.font-bold:first-child::before {
+  width: 6px !important;
+  height: 1.35rem !important;
+  border-radius: 0 !important;
+  top: 0.2rem !important;
+}
+
+/* ---------- buttons & icons ---------- */
+.btn-regular,
+.btn-regular-dark {
+  border: 2px solid #111111 !important;
+}
+:root.dark .btn-regular {
+  border-color: #f2e8d5 !important;
+}
+.meta-icon {
+  border: 1px solid #111111 !important;
+}
+:root.dark .meta-icon {
+  border-color: #f2e8d5 !important;
+}
+
+/* ---------- banner ---------- */
+#banner-wrapper {
+  border-bottom: 4px solid #111111;
+}
+:root.dark #banner-wrapper {
+  border-bottom-color: #f2e8d5;
+}
+#banner-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #111111 0 28px, #c8102e 28px 56px);
+}
+:root.dark #banner-wrapper img {
+  opacity: 0.82;
+  filter: saturate(0.9) brightness(0.9);
+}
+
+/* ---------- markdown ---------- */
+.custom-md h1 {
+  font-weight: 900 !important;
+  letter-spacing: 0.02em;
+}
+.custom-md h2 {
+  font-weight: 900 !important;
+  border-left: 10px solid var(--primary);
+  padding-left: 0.55em;
+  line-height: 1.25;
+  box-shadow: inset 0 -0.22em 0 rgba(200, 16, 46, 0.18);
+}
+.custom-md h3 {
+  font-weight: 900 !important;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+.custom-md h4,
+.custom-md h5,
+.custom-md h6 {
+  font-weight: 900 !important;
+}
+.custom-md strong {
+  font-weight: 900;
+}
+.custom-md a:not(.no-styling) {
+  color: var(--deep-text) !important;
+  text-decoration-color: var(--primary) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.custom-md a:not(.no-styling):hover {
+  background: var(--primary);
+  color: #fff !important;
+}
+.custom-md blockquote {
+  border-left: 6px solid #111111 !important;
+  background: repeating-linear-gradient(-45deg, rgba(200, 16, 46, 0.08) 0 8px, transparent 8px 16px);
+  font-style: normal;
+  font-weight: 500;
+  border-radius: 0 !important;
+}
+:root.dark .custom-md blockquote {
+  border-left-color: #f2e8d5 !important;
+}
+.custom-md hr {
+  border: none;
+  border-top: 3px solid #111111;
+  margin: 2.4em 0;
+}
+:root.dark .custom-md hr {
+  border-top-color: #f2e8d5;
+}
+.custom-md img {
+  border: 2px solid #111111;
+  box-shadow: 6px 6px 0 var(--primary);
+}
+.custom-md table,
+.custom-md th,
+.custom-md td {
+  border: 2px solid #111111 !important;
+}
+:root.dark .custom-md table,
+:root.dark .custom-md th,
+:root.dark .custom-md td {
+  border-color: #f2e8d5 !important;
+}
+.custom-md code:not(pre code) {
+  border-radius: 0 !important;
+  border: 1px solid #111111;
+}
+
+/* ---------- post header / misc page titles ---------- */
+#post-container h1,
+#post-container .text-3xl {
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- footer ---------- */
+.footer > div.border-t {
+  border-style: solid !important;
+  border-top-width: 4px !important;
+  border-color: #111111 !important;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+:root.dark .footer > div.border-t {
+  border-color: #f2e8d5 !important;
+}
+.footer .text-50 {
+  color: rgba(17, 17, 17, 0.78) !important;
+  letter-spacing: 0.04em;
+}
+:root.dark .footer .text-50 {
+  color: rgba(242, 232, 213, 0.78) !important;
+}
+.footer a {
+  color: var(--primary) !important;
+  font-weight: 700;
+}
