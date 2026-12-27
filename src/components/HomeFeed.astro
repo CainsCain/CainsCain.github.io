@@ -1,0 +1,112 @@
+---
+import path from "node:path";
+import ImageWrapper from "./misc/ImageWrapper.astro";
+import PostMetadata from "./PostMeta.astro";
+import { getDir, getPostUrlBySlug } from "@utils/url-utils";
+
+const { page } = Astro.props;
+const posts = page.data;
+
+const items = await Promise.all(
+  posts.map(async (entry) => {
+    const { remarkPluginFrontmatter } = await entry.render();
+    return {
+      entry,
+      url: getPostUrlBySlug(entry.slug),
+      words: remarkPluginFrontmatter.words,
+      minutes: remarkPluginFrontmatter.minutes,
+      excerpt: remarkPluginFrontmatter.excerpt,
+      image: entry.data.image,
+      dir: getDir(entry.id),
+    };
+  })
+);
+
+const [featured, ...rest] = items;
+---
+
+{items.length === 0 ? (
+  <div class="card-base px-8 py-14 text-center onload-animation">
+    <div class="text-3xl font-black" style="letter-spacing: 0.3em;">暂无文章</div>
+    <div class="mt-3 text-sm text-50" style="letter-spacing: 0.18em;">静候下一次电信号</div>
+  </div>
+) : (
+  <div class="home-feed">
+    <div class="home-feed-head onload-animation">
+      <div class="home-feed-title-wrap">
+        <span class="home-feed-slash" aria-hidden="true"></span>
+        <h2 class="home-feed-title">最新文章</h2>
+        <span class="home-feed-count">LATEST / {String(items.length).padStart(2, "0")}</span>
+      </div>
+    </div>
+
+    {featured && (
+      <article class="card-base home-featured onload-animation" style="animation-delay: calc(var(--content-delay) + 60ms);">
+        {featured.image && (
+          <a href={featured.url} class="home-cover" aria-label={featured.entry.data.title}>
+            <ImageWrapper
+              src={featured.image}
+              basePath={path.join("content/posts/", featured.dir)}
+              alt="Cover Image of the Post"
+              class="w-full h-full"
+            />
+          </a>
+        )}
+        <div class="home-featured-body">
+          <PostMetadata
+            published={featured.entry.data.published}
+            updated={featured.entry.data.updated}
+            tags={featured.entry.data.tags}
+            category={featured.entry.data.category}
+            hideUpdateDate={true}
+            class="mb-3"
+          />
+          <a href={featured.url} class="home-featured-title">{featured.entry.data.title}</a>
+          <p class="home-featured-desc">{featured.entry.data.description || featured.excerpt}</p>
+          <div class="home-featured-foot">
+            <span>{featured.words} 字</span>
+            <span>{featured.minutes} 分钟</span>
+          </div>
+        </div>
+      </article>
+    )}
+
+    {rest.length > 0 && (
+      <div class="home-grid">
+        {rest.map((item, i) => (
+          <article class="card-base home-card onload-animation" style={`animation-delay: calc(var(--content-delay) + ${(i + 1) * 70}ms);`}>
+            {item.image ? (
+              <a href={item.url} class="home-cover" aria-label={item.entry.data.title}>
+                <ImageWrapper
+                  src={item.image}
+                  basePath={path.join("content/posts/", item.dir)}
+                  alt="Cover Image of the Post"
+                  class="w-full h-full"
+                />
+              </a>
+            ) : (
+              <a href={item.url} class="home-cover home-cover-empty" aria-hidden="true" tabindex="-1"></a>
+            )}
+            <div class="home-card-body">
+              <PostMetadata
+                published={item.entry.data.published}
+                updated={item.entry.data.updated}
+                tags={item.entry.data.tags}
+                category={item.entry.data.category}
+                hideTagsForMobile={true}
+                hideUpdateDate={true}
+                class="mb-2"
+              />
+              <a href={item.url} class="home-card-title">{item.entry.data.title}</a>
+              <p class="home-card-desc">{item.entry.data.description || item.excerpt}</p>
+              <div class="home-featured-foot">
+                <span>{item.words} 字</span>
+                <span>{item.minutes} 分钟</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+)}
