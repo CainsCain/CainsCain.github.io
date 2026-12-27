@@ -181,9 +181,10 @@ button,
 }
 #navbar .btn-plain {
   color: #f4ead6 !important;
-  font-family: var(--font-condensed);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
 }
 #navbar .btn-plain:hover {
   background-color: var(--primary) !important;
@@ -406,4 +407,25 @@ widget-layout > div.font-bold:first-child::before {
 .with-divider {
   font-family: var(--font-condensed);
   letter-spacing: 0.03em;
+}
+/* unify remaining navbar texts (search box + mobile menu) */
+#navbar #search-bar input,
+#navbar #search-bar input::placeholder,
+#navbar #search-bar-inside input {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.06em;
+}
+#nav-menu-panel a div {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+}
+
+/* unify post metadata row: date / category / tags all in the display face */
+.card-base .flex.flex-wrap.text-neutral-500,
+#post-container .flex.flex-wrap.text-neutral-500,
+#post-container .flex.flex-wrap.text-neutral-400 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.05em;
 }
