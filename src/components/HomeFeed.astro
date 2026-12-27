@@ -3,6 +3,7 @@ import path from "node:path";
 import ImageWrapper from "./misc/ImageWrapper.astro";
 import PostMetadata from "./PostMeta.astro";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
+import heixiaCoverSvg from "../assets/heixia-cover.svg?raw";
 
 const { page } = Astro.props;
 const posts = page.data;
@@ -23,6 +24,7 @@ const items = await Promise.all(
 );
 
 const [featured, ...rest] = items;
+const animatedCover = featured?.entry.slug === "heixia-yongshi" ? heixiaCoverSvg : null;
 ---
 
 {items.length === 0 ? (
@@ -43,13 +45,23 @@ const [featured, ...rest] = items;
     {featured && (
       <article class="card-base home-featured onload-animation" style="animation-delay: calc(var(--content-delay) + 60ms);">
         {featured.image && (
-          <a href={featured.url} class="home-cover" aria-label={featured.entry.data.title}>
-            <ImageWrapper
-              src={featured.image}
-              basePath={path.join("content/posts/", featured.dir)}
-              alt="Cover Image of the Post"
-              class="w-full h-full"
-            />
+          <a
+            href={featured.url}
+            class:list={["home-cover", { "home-cover-animated": animatedCover }]}
+            aria-label={featured.entry.data.title}
+            data-door-entry={animatedCover ? "true" : undefined}
+            data-no-swup={animatedCover ? "true" : undefined}
+          >
+            {animatedCover ? (
+              <div class="cover-art" aria-hidden="true" set:html={animatedCover}></div>
+            ) : (
+              <ImageWrapper
+                src={featured.image}
+                basePath={path.join("content/posts/", featured.dir)}
+                alt="Cover Image of the Post"
+                class="w-full h-full"
+              />
+            )}
           </a>
         )}
         <div class="home-featured-body">
@@ -61,7 +73,12 @@ const [featured, ...rest] = items;
             hideUpdateDate={true}
             class="mb-3"
           />
-          <a href={featured.url} class="home-featured-title">{featured.entry.data.title}</a>
+          <a
+            href={featured.url}
+            class="home-featured-title"
+            data-door-entry={animatedCover ? "true" : undefined}
+            data-no-swup={animatedCover ? "true" : undefined}
+          >{featured.entry.data.title}</a>
           <p class="home-featured-desc">{featured.entry.data.description || featured.excerpt}</p>
           <div class="home-featured-foot">
             <span>{featured.words} 字</span>

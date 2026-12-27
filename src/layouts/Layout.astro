@@ -573,3 +573,80 @@ if (window.swup) {
 	document.addEventListener("swup:enable", setup)
 }
 </script>
+
+<script>
+/* Reel-spin entry + page door transition */
+(function () {
+  if (window.__cassetteDoorBound) return;
+  window.__cassetteDoorBound = true;
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let busy = false;
+  const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+  async function enterWithDoor(href: string, link: HTMLAnchorElement) {
+    if (busy) return;
+    busy = true;
+    const featured = link.closest('.home-featured');
+    const cover = featured?.querySelector<HTMLElement>('.home-cover');
+    root.classList.add('door-transitioning');
+    cover?.classList.add('is-spinning');
+
+    try {
+      const swup = window.swup;
+      const startViewTransition = (document as Document & {
+        startViewTransition?: (callback: () => Promise<void>) => { finished: Promise<void> };
+      }).startViewTransition?.bind(document);
+
+      if (!swup || !startViewTransition || reducedMotion.matches) {
+        if (swup) swup.navigate(href, { animate: false, cache: false });
+        else window.location.assign(href);
+        return;
+      }
+
+      // let the reel visibly spin, then freeze the page for the door
+      await wait(500);
+
+      const visitDone = new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, 8000);
+        const finish = () => { window.clearTimeout(timer); resolve(); };
+        swup.hooks.once('visit:end', finish);
+        swup.hooks.once('visit:fail', finish);
+      });
+
+      const transition = startViewTransition(async () => {
+        swup.navigate(href, { animate: false, cache: false });
+        await visitDone;
+
+        // Make the incoming page fully formed before its snapshot is taken.
+        document.querySelectorAll<HTMLElement>('#main-grid .onload-animation').forEach((el) => {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        const images = Array.from(document.querySelectorAll<HTMLImageElement>('#main-grid img'));
+        await Promise.all(images.map((img) => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve())));
+      });
+
+      await transition.finished.catch(() => undefined);
+    } finally {
+      root.classList.remove('door-transitioning');
+      cover?.classList.remove('is-spinning');
+      busy = false;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target as Element | null;
+    const link = target?.closest?.('a[data-door-entry]') as HTMLAnchorElement | null;
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    void enterWithDoor(href, link);
+  }, true);
+})();
+</script>
