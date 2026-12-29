@@ -612,8 +612,28 @@ widget-layout > div.font-bold:first-child::before {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* the two planets turn slowly, like celestial bodies */
+.home-cover-animated .cover-blue-planet,
+.home-cover-animated .cover-red-planet {
+  transform-box: view-box;
+}
+.home-cover-animated .cover-blue-planet {
+  transform-origin: -40px 1010px;
+  animation: cover-planet-spin 90s linear infinite;
+}
+.home-cover-animated .cover-red-planet {
+  transform-origin: 1320px 180px;
+  animation: cover-planet-spin 60s linear infinite;
+}
+@keyframes cover-planet-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .home-cover-animated .cover-reel { animation: none !important; }
+  .home-cover-animated .cover-reel,
+  .home-cover-animated .cover-blue-planet,
+  .home-cover-animated .cover-red-planet { animation: none !important; }
   .home-cover-animated .cover-art { transition: none; }
 }
 

@@ -518,6 +518,7 @@
   </g>
 
   <!-- blue planet corner -->
+  <g class="cover-blue-planet">
   <circle cx="-40" cy="1010" r="360" fill="#1d4f91"/>
   <g clip-path="url(#blueClip)">
     <g fill="none" stroke="#efe3cb" stroke-width="3" opacity="0.9">
@@ -530,9 +531,11 @@
       <circle cx="156" cy="690" r="7"/><circle cx="256" cy="622" r="7"/><circle cx="46" cy="790" r="7"/>
     </g>
   </g>
+  </g>
 
   <!-- red/black planet with crater rings -->
   <g>
+    <g class="cover-red-planet">
     <circle cx="1320" cy="180" r="140" fill="#c8102e"/>
     <g clip-path="url(#planetClip)">
       <circle cx="1366" cy="204" r="140" fill="#111111"/>
@@ -556,6 +559,7 @@
       <g fill="#c8102e">
         <circle cx="1380" cy="176" r="6"/><circle cx="1420" cy="262" r="4"/>
       </g>
+    </g>
     </g>
     <!-- ribbon ring wrapping the red planet -->
     <g>
